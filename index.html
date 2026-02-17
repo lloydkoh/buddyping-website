@@ -7,7 +7,7 @@
     <link rel="icon" type="image/png" href="images/app-icon.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
         * {
             margin: 0;
@@ -20,6 +20,7 @@
             background-color: #ffffff;
             color: #11181C;
             line-height: 1.6;
+            overflow-x: hidden;
         }
 
         .container {
@@ -80,37 +81,51 @@
 
         /* Hero Section */
         .hero {
-            padding: 160px 0 100px;
-            text-align: center;
+            padding: 160px 0 80px;
+            position: relative;
         }
 
-        .hero-badge {
-            display: inline-block;
-            background: #f0fdf4;
-            color: #22C55E;
-            padding: 8px 16px;
-            border-radius: 100px;
-            font-size: 0.875rem;
-            font-weight: 500;
-            margin-bottom: 24px;
+        .hero .container {
+            display: flex;
+            align-items: center;
+            gap: 60px;
+        }
+
+        .hero-text {
+            flex: 1;
+        }
+
+        .hero-image {
+            flex: 0 0 auto;
+            position: relative;
+        }
+
+        .hero-image img {
+            width: 380px;
+            height: auto;
+            display: block;
         }
 
         .hero h1 {
-            font-size: clamp(2.5rem, 5vw, 4rem);
-            font-weight: 700;
+            font-size: clamp(2.5rem, 5vw, 3.75rem);
+            font-weight: 800;
             margin-bottom: 24px;
-            line-height: 1.1;
+            line-height: 1.05;
         }
 
         .hero h1 span {
             color: #22C55E;
         }
 
+        .hero h1 .hero-small {
+            font-size: 0.5625em;
+        }
+
         .hero p {
-            font-size: 1.25rem;
+            font-size: 1.2rem;
             color: #687076;
-            max-width: 600px;
-            margin: 0 auto 40px;
+            max-width: 500px;
+            margin-bottom: 40px;
         }
 
         .hero-cta {
@@ -135,21 +150,24 @@
 
         /* Phone Mockup */
         .phone-mockup-section {
-            padding: 60px 0;
+            padding: 80px 0;
+            position: relative;
         }
 
-        .phone-container {
+.phone-container {
             display: flex;
             justify-content: center;
-            gap: 40px;
+            gap: 48px;
             flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        .phone-item {
+            text-align: center;
         }
 
         .phone-frame {
-            background: #f8f9fa;
-            border-radius: 40px;
-            padding: 12px;
-            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.1);
             max-width: 280px;
         }
 
@@ -160,28 +178,42 @@
         }
 
         .phone-caption {
-            text-align: center;
-            margin-top: 16px;
-            font-size: 0.875rem;
-            color: #687076;
-            font-weight: 500;
+            margin-top: 20px;
+            font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+            color: #11181C;
+            font-weight: 700;
+            line-height: 1.2;
+            max-width: 240px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .phone-caption span {
+            color: #22C55E;
         }
 
         /* Features Section */
         .features {
             padding: 100px 0;
             background: #fafafa;
+            position: relative;
         }
 
-        .section-header {
+.section-header {
             text-align: center;
             margin-bottom: 60px;
+            position: relative;
+            z-index: 1;
         }
 
         .section-header h2 {
             font-size: 2.5rem;
-            font-weight: 700;
+            font-weight: 800;
             margin-bottom: 16px;
+        }
+
+        .section-header h2 span {
+            color: #22C55E;
         }
 
         .section-header p {
@@ -195,6 +227,8 @@
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
             gap: 32px;
+            position: relative;
+            z-index: 1;
         }
 
         .feature-card {
@@ -229,7 +263,7 @@
 
         .feature-card h3 {
             font-size: 1.25rem;
-            font-weight: 600;
+            font-weight: 700;
             margin-bottom: 12px;
         }
 
@@ -241,13 +275,16 @@
         /* How It Works */
         .how-it-works {
             padding: 100px 0;
+            position: relative;
         }
 
-        .steps {
+.steps {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
             gap: 40px;
             margin-top: 60px;
+            position: relative;
+            z-index: 1;
         }
 
         .step {
@@ -270,7 +307,7 @@
 
         .step h3 {
             font-size: 1.125rem;
-            font-weight: 600;
+            font-weight: 700;
             margin-bottom: 8px;
         }
 
@@ -333,6 +370,7 @@
         .cta-section {
             padding: 100px 0;
             text-align: center;
+            position: relative;
         }
 
         .cta-box {
@@ -340,12 +378,16 @@
             border-radius: 32px;
             padding: 80px 40px;
             color: white;
+            position: relative;
+            overflow: hidden;
         }
 
-        .cta-box h2 {
+.cta-box h2 {
             font-size: 2.5rem;
-            font-weight: 700;
+            font-weight: 800;
             margin-bottom: 16px;
+            position: relative;
+            z-index: 1;
         }
 
         .cta-box p {
@@ -355,6 +397,8 @@
             max-width: 500px;
             margin-left: auto;
             margin-right: auto;
+            position: relative;
+            z-index: 1;
         }
 
         .cta-button {
@@ -369,6 +413,8 @@
             font-weight: 600;
             font-size: 1.125rem;
             transition: all 0.2s ease;
+            position: relative;
+            z-index: 1;
         }
 
         .cta-button:hover {
@@ -415,12 +461,42 @@
                 padding: 140px 0 60px;
             }
 
+            .hero .container {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .hero-text {
+                order: 1;
+            }
+
+            .hero-image {
+                order: 2;
+            }
+
+            .hero-image img {
+                width: 260px;
+            }
+
+            .hero p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-cta {
+                margin: 0 auto;
+            }
+
             .phone-container {
-                gap: 24px;
+                gap: 32px;
             }
 
             .phone-frame {
                 max-width: 220px;
+            }
+
+            .phone-caption {
+                font-size: 1.1rem;
             }
 
             .features, .how-it-works, .benefits, .cta-section {
@@ -434,6 +510,7 @@
             .cta-box h2 {
                 font-size: 1.75rem;
             }
+
         }
     </style>
 </head>
@@ -452,17 +529,22 @@
     <!-- Hero Section -->
     <section class="hero">
         <div class="container">
-            <div class="hero-badge">Your Personal Friendship Assistant</div>
-            <h1>Never Lose Touch with<br><span>Friends Who Matter</span></h1>
-            <p>BuddyPing reminds you to reach out to friends at just the right time. Build stronger relationships with gentle, personalized reminders.</p>
-            <a href="#download" class="hero-cta">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                    <polyline points="7 10 12 15 17 10"></polyline>
-                    <line x1="12" y1="15" x2="12" y2="3"></line>
-                </svg>
-                Get BuddyPing Free
-            </a>
+            <div class="hero-text">
+                <h1><span class="hero-small">Good friends</span><br><span>have to remember.</span></h1>
+                <h1><span class="hero-small">Great friends</span><br><span>never forget.</span></h1>
+                <p>BuddyPing sends you timely reminders to reach out to the people you care about. Build streaks, unlock trophies, and never let a friendship fade.</p>
+                <a href="#download" class="hero-cta">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    Get BuddyPing Free
+                </a>
+            </div>
+            <div class="hero-image">
+                <img src="images/illustration.png" alt="Two friends connecting over coffee">
+            </div>
         </div>
     </section>
 
@@ -470,17 +552,23 @@
     <section class="phone-mockup-section">
         <div class="container">
             <div class="phone-container">
-                <div>
+                <div class="phone-item">
                     <div class="phone-frame">
-                        <img src="images/friends-list.webp" alt="BuddyPing Friends List">
+                        <img src="images/friends-list-new.png" alt="BuddyPing Friends List">
                     </div>
-                    <p class="phone-caption">Track all your friends</p>
+                    <p class="phone-caption">Add friends and set <span>reminders to connect</span></p>
                 </div>
-                <div>
+                <div class="phone-item">
                     <div class="phone-frame">
-                        <img src="images/filled-form.webp" alt="BuddyPing Add Friend">
+                        <img src="images/edit-friend.png" alt="BuddyPing Edit Friend">
                     </div>
-                    <p class="phone-caption">Set custom reminders</p>
+                    <p class="phone-caption">Random reminders <span>keep it natural</span></p>
+                </div>
+                <div class="phone-item">
+                    <div class="phone-frame">
+                        <img src="images/achievements.png" alt="BuddyPing Achievements">
+                    </div>
+                    <p class="phone-caption">Collect trophies for <span>being a great friend</span></p>
                 </div>
             </div>
         </div>
@@ -490,7 +578,7 @@
     <section class="features">
         <div class="container">
             <div class="section-header">
-                <h2>Thoughtful Features</h2>
+                <h2>Thoughtful <span>Features</span></h2>
                 <p>Everything you need to maintain meaningful friendships</p>
             </div>
             <div class="features-grid">
@@ -501,8 +589,8 @@
                             <polyline points="12 6 12 12 16 14"></polyline>
                         </svg>
                     </div>
-                    <h3>Fixed Duration Reminders</h3>
-                    <p>Set a specific interval like every 7, 14, or 30 days. Perfect for friends you want to check in with on a regular schedule.</p>
+                    <h3>Fixed Reminders</h3>
+                    <p>Set a consistent interval — every 7, 14, or 30 days — for friends you want to check in with on a regular schedule.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">
@@ -510,30 +598,40 @@
                             <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
                         </svg>
                     </div>
-                    <h3>Random Range Reminders</h3>
-                    <p>Set a range like 20-45 days for more natural, spontaneous reminders. No two consecutive cycles will be the same.</p>
+                    <h3>Random Range</h3>
+                    <p>Choose a range like 5–20 days for reminders that feel spontaneous. No two consecutive reminders will have the same duration.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path>
-                            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+                            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"></path>
                         </svg>
                     </div>
-                    <h3>Smart Notifications</h3>
-                    <p>Receive push notifications when it's time to reach out. Notifications appear on your lock screen with the friend's name.</p>
+                    <h3>Streaks</h3>
+                    <p>Build a reach-out streak every time you connect with a friend. Miss the grace period and it resets. How far can you go?</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                            <circle cx="9" cy="7" r="4"></circle>
-                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                            <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                            <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5C7 4 9 7 12 7s5-3 7.5-3a2.5 2.5 0 0 1 0 5H18"></path>
+                            <path d="M18 9v10a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V9"></path>
+                            <path d="M12 7v14"></path>
                         </svg>
                     </div>
-                    <h3>Friend Cards</h3>
-                    <p>Each friend gets a card showing their name, notes, reminder type, and days until the next reminder. Clean and organized.</p>
+                    <h3>Achievements & Trophies</h3>
+                    <p>Unlock badges as your streak grows — from Social Butterfly to Hall of Famer. Celebrate each milestone with confetti.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                            <line x1="16" y1="2" x2="16" y2="6"></line>
+                            <line x1="8" y1="2" x2="8" y2="6"></line>
+                            <line x1="3" y1="10" x2="21" y2="10"></line>
+                        </svg>
+                    </div>
+                    <h3>Calendar View</h3>
+                    <p>See your entire reach-out history on a visual calendar. Tap any day to review who you connected with and when.</p>
                 </div>
                 <div class="feature-card">
                     <div class="feature-icon">
@@ -545,15 +643,6 @@
                     <h3>100% Private</h3>
                     <p>All data is stored locally on your device. No accounts, no cloud sync, no tracking. Your friendships stay private.</p>
                 </div>
-                <div class="feature-card">
-                    <div class="feature-icon">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                            <polyline points="20 6 9 17 4 12"></polyline>
-                        </svg>
-                    </div>
-                    <h3>One-Tap Confirmation</h3>
-                    <p>When a reminder is due, simply tap "Reached Out" to reset the timer. The app handles the rest automatically.</p>
-                </div>
             </div>
         </div>
     </section>
@@ -562,7 +651,7 @@
     <section class="how-it-works">
         <div class="container">
             <div class="section-header">
-                <h2>How It Works</h2>
+                <h2>How It <span>Works</span></h2>
                 <p>Three simple steps to better friendships</p>
             </div>
             <div class="steps">
@@ -589,7 +678,7 @@
     <section class="benefits">
         <div class="container">
             <div class="section-header">
-                <h2>Why BuddyPing?</h2>
+                <h2>Why <span>BuddyPing</span>?</h2>
                 <p>Built for people who value their relationships</p>
             </div>
             <div class="benefits-grid">
@@ -611,8 +700,8 @@
                         </svg>
                     </div>
                     <div>
-                        <h4>Stronger Relationships</h4>
-                        <p>Regular check-ins build deeper, more meaningful connections over time.</p>
+                        <h4>Feels Genuine</h4>
+                        <p>Random reminders make your outreach feel natural, not scheduled or robotic.</p>
                     </div>
                 </div>
                 <div class="benefit-item">
@@ -622,19 +711,8 @@
                         </svg>
                     </div>
                     <div>
-                        <h4>Works Offline</h4>
-                        <p>No internet required. The app works entirely on your device.</p>
-                    </div>
-                </div>
-                <div class="benefit-item">
-                    <div class="benefit-check">
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
-                            <polyline points="20 6 9 17 4 12"></polyline>
-                        </svg>
-                    </div>
-                    <div>
-                        <h4>Clean Design</h4>
-                        <p>Minimalist interface that's easy to use. No clutter, no distractions.</p>
+                        <h4>Rewarding Habit</h4>
+                        <p>Streaks and trophies turn staying in touch into a game you want to keep playing.</p>
                     </div>
                 </div>
                 <div class="benefit-item">
@@ -657,6 +735,17 @@
                     <div>
                         <h4>Badge Notifications</h4>
                         <p>App icon shows how many friends are due. Never miss a reminder.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-check">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3">
+                            <polyline points="20 6 9 17 4 12"></polyline>
+                        </svg>
+                    </div>
+                    <div>
+                        <h4>Works Offline</h4>
+                        <p>No internet required. Everything runs locally on your device.</p>
                     </div>
                 </div>
             </div>
